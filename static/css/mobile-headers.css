@@ -1,0 +1,92 @@
+/* Mobile Headers Fix - заголовки сверху на мобильных */
+@media (max-width: 768px) {
+    /* Общие стили для всех страниц */
+    .page-section .container,
+    .services-page .container,
+    .about-section .container,
+    .contact-section .container {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Заголовки секций на главной странице */
+    #services-section h2,
+    #about-section h2,
+    #contacts-section h2 {
+        order: -1 !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Отдельная страница услуг */
+    .services-page h1 {
+        order: -1 !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Отдельная страница "Обо мне" */
+    .about-section h2 {
+        order: -1 !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Отдельная страница контактов */
+    .contact-section h2 {
+        order: -1 !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Детальная страница услуги */
+    .service-detail-content {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .service-detail-content h1 {
+        order: -1 !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Гарантия правильного отображения контента */
+    .services-grid,
+    .about-content,
+    .contact-content {
+        width: 100% !important;
+        order: 1 !important;
+    }
+}
+
+/* Дополнительные улучшения для очень маленьких экранов */
+@media (max-width: 576px) {
+    .page-section h2,
+    .services-page h1,
+    .service-detail-content h1,
+    .about-section h2,
+    .contact-section h2 {
+        font-size: 2rem !important;
+        margin-bottom: 20px !important;
+        padding: 0 10px !important;
+    }
+
+    /* Улучшение отступов для мобильных */
+    .page-section {
+        padding: 40px 0 !important;
+    }
+
+    .services-grid {
+        gap: 20px !important;
+    }
+
+    .service-card {
+        margin: 0 10px !important;
+    }
+}

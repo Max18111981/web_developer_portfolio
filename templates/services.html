@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Услуги - WEB DEVELOPER{% endblock %}
+
+{% block content %}
+<div class="services-page" style="padding: 100px 0; background: #121212; min-height: 100vh; align-items: center; display: flex; ">
+    <div class="container" style="color: white">
+        <h1>Мои услуги</h1>
+        
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                </div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.short_description }}</p>
+                <a href="{% url 'service_detail' service.slug %}" class="read-more">Подробнее</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

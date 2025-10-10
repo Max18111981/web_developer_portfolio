@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная - WEB DEVELOPER{% endblock %}
+
+{% block content %}
+<!-- Основной контейнер для всей главной страницы -->
+<div class="home-container">
+    <!-- Герой секция -->
+    <section class="hero-section" id="home-section">
+        <div class="video-background">
+            <div class="video-foreground">
+                <video id="video-bg" autoplay muted loop playsinline>
+                    <source src="{% static 'video/background.mp4' %}" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="content">
+            <div class="content-inner">
+                <h1>WEB DEVELOPER</h1>
+                <p>Hello, my name is Max and i'm Front & Back-End Developer</p>
+                <a href="#services-section" class="cta-button">Узнать больше</a>
+            </div>
+        </div>
+        
+        <!-- Футер первой страницы (станет хедером при прокрутке) -->
+        <footer class="page-footer" id="main-footer">
+            <div class="container">
+                <div class="logo">
+                    <img src="{% static 'images/logo3.png' %}" alt="Логотип" class="logo-img">
+                    <span class="logo-text">WEB DEVELOPER</span>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#home-section" class="nav-link active">Главная</a></li>
+                        <li class="has-dropdown">
+                            <a href="#services-section" class="nav-link">Услуги</a>
+                            <div class="services-dropdown">
+                                <ul>
+                                    {% for service in services_menu %}
+                                    <li>
+                                        <a href="{% url 'service_detail' service.slug %}">{{ service.title }}</a>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="#about-section" class="nav-link">Обо мне</a></li>
+                        <li><a href="#contacts-section" class="nav-link">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Секция услуг -->
+    <section class="page-section services-section" id="services-section">
+        <div class="container">
+            <h2>Мои услуги</h2>
+            <div class="services-grid">
+                {% for service in services %}
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    </div>
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.short_description }}</p>
+                    <a href="{% url 'service_detail' service.slug %}" class="read-more">Подробнее</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Обо мне" -->
+    <section class="page-section about-section" id="about-section">
+        <div class="container">
+            <h2>Обо мне</h2>
+            <div class="about-content">
+                <p>Я веб-разработчик с опытом создания современных веб-приложений и сайтов. Специализируюсь на полном цикле разработки - от проектирования до запуска и поддержки.</p>
+                
+                <h3>Мои навыки:</h3>
+                <ul>
+                    <li>Frontend: HTML5, CSS3, JavaScript, React</li>
+                    <li>Backend: Python, Django</li>
+                    <li>Базы данных: PostgreSQL, MySQL</li>
+                    <li>DevOps: Docker, AWS, CI/CD</li>
+                </ul>
+                
+                <a href="#contacts-section" class="cta-button">Связаться со мной</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция контактов -->
+    <section class="page-section contact-section" id="contacts-section">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contact-content">
+                <p>Готовы начать проект? Свяжитесь со мной для обсуждения деталей.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>Email</h3>
+                        <p>example@example.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Телефон</h3>
+                        <p>+7 (999) 999-99-99</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Telegram</h3>
+                        <p>@username</p>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Ваш email" required>
+                    <textarea placeholder="Сообщение" rows="5" required></textarea>
+                    <button type="submit" class="cta-button">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ service.title }} - WEB DEVELOPER{% endblock %}
+
+{% block content %}
+<div class="service-detail-page" style="background: #121212">
+    {% if service.background_image %}
+    <div class="service-background" style="background-image: url('{{ service.background_image.url }}');">
+        <div class="service-overlay"></div>
+    </div>
+    {% endif %}
+    
+    <div class="container">
+        <div class="service-detail-content" style="background: #1e1e1e;">
+            <h1>{{ service.title }}</h1>
+            
+            <div class="service-image">
+                <img src="{{ service.image.url }}" alt="{{ service.title }}">
+            </div>
+            
+            <div class="service-description" style="color: #4CAF50; font-size: 1.3rem;">
+                {{ service.full_description|linebreaks }}
+            </div>
+            
+            <div class="service-actions">
+                <a href="{% url 'contacts' %}" class="cta-button">Заказать услугу</a>
+                <a href="{% url 'services' %}" class="secondary-button">Все услуги</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

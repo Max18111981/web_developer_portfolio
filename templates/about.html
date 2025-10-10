@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Обо мне - WEB DEVELOPER{% endblock %}
+
+{% block content %}
+<section class="page-section about-section">
+    <div class="container">
+        <h2>Обо мне</h2>
+        <div class="about-content">
+            <p>Я веб-разработчик с опытом создания современных веб-приложений и сайтов. Специализируюсь на полном цикле разработки - от проектирования до запуска и поддержки.</p>
+            
+            <h3>Мои навыки:</h3>
+            <ul>
+                <li>Frontend: HTML5, CSS3, JavaScript, React</li>
+                <li>Backend: Python, Django</li>
+                <li>Базы данных: PostgreSQL, MySQL</li>
+                <li>DevOps: Docker, AWS, CI/CD</li>
+            </ul>
+            
+            <a href="{% url 'contacts' %}" class="cta-button">Связаться со мной</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты - WEB DEVELOPER{% endblock %}
+
+{% block content %}
+<section class="page-section contact-section">
+    <div class="container">
+        <h2>Контакты</h2>
+        <div class="contact-content">
+            <p>Готовы начать проект? Свяжитесь со мной для обсуждения деталей.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>example@example.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Телефон</h3>
+                    <p>+7 (999) 999-99-99</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Telegram</h3>
+                    <p>@username</p>
+                </div>
+            </div>
+            
+            <form class="contact-form">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Ваш email" required>
+                <textarea placeholder="Сообщение" rows="5" required></textarea>
+                <button type="submit" class="cta-button">Отправить сообщение</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
