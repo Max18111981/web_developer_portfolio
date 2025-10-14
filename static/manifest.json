@@ -1,14 +1,28 @@
 {
-  "name": "static",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Max18111981/web_developer_portfolio.git"
-  },
-  "private": true
+    "name": "Веб-разработчик - Создание сайтов",
+    "short_name": "Веб-разработчик",
+    "description": "Профессиональная разработка сайтов и веб-приложений. Frontend и Backend разработка.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4CAF50",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "lang": "ru",
+    "dir": "ltr",
+    "icons": [
+        {
+            "src": "/static/images/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/static/images/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["business", "productivity", "utilities"]
 }
